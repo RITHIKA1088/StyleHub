@@ -1,0 +1,197 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleHub | Fashion Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>StyleHub</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="cartButton">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p>NEW SEASON COLLECTION</p>
+      <h2>Style That Speaks</h2>
+      <p>Discover your style. Wear your confidence.</p>
+      <a href="#products" class="shopButton">Shop Now</a>
+    </section>
+    <section class="authSection" id="account">
+      <h2>My Account</h2>
+
+      <div class="authForms">
+
+        <div class="authBox">
+          <h3>Register</h3>
+
+          <form id="registerForm">
+            <input
+              type="text"
+              id="registerName"
+              placeholder="Enter your name"
+              required
+            >
+
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="Enter your email"
+              required
+            >
+
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Create password"
+              required
+            >
+
+            <button type="submit">Register</button>
+          </form>
+        </div>
+
+        <div class="authBox">
+          <h3>Login</h3>
+
+          <form id="loginForm">
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Enter your email"
+              required
+            >
+
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+              required
+            >
+
+            <button type="submit">Login</button>
+          </form>
+        </div>
+
+      </div>
+
+      <p id="authMessage"></p>
+      <div id="userStatus"></div>
+
+<button id="logoutButton" style="display: none;">
+  Logout
+</button>
+    </section>
+
+    <section class="products" id="products">
+      <h2>Our Collection</h2>
+
+      <input id="searchInput" type="text"
+        placeholder="Search fashion products...">
+        <select id="categoryFilter">
+  <option value="all">All Products</option>
+  <option value="T-Shirts">T-Shirts</option>
+  <option value="Jackets">Jackets</option>
+  <option value="Dresses">Dresses</option>
+  <option value="Jeans">Jeans</option>
+  <option value="Accessories">Accessories</option>
+  <option value="Shoes">Shoes</option>
+</select>
+
+<select id="priceFilter">
+  <option value="all">All Prices</option>
+  <option value="500">Under ₹500</option>
+  <option value="500-1000">₹500 - ₹1000</option>
+  <option value="1000">Above ₹1000</option>
+</select>
+
+      <div class="productGrid" id="productGrid"></div>
+    </section>
+
+    <section class="cartSection" id="cart">
+      <h2>Your Shopping Cart</h2>
+      <div id="cartItems">Your cart is empty.</div>
+      <h3>Total: ₹<span id="cartTotal">0</span></h3>
+      <button id="checkoutButton">Proceed to Checkout</button>
+    </section>
+
+    <section class="checkoutSection" id="checkout">
+  <h2>Checkout</h2>
+
+  <form id="checkoutForm">
+    <input type="text" id="customerName"
+      placeholder="Enter your name" required>
+
+    <input type="email" id="customerEmail"
+      placeholder="Enter your email" required>
+
+    <input type="tel" id="customerPhone"
+      placeholder="Enter your phone number" required>
+
+    <textarea id="customerAddress"
+      placeholder="Enter your delivery address" required></textarea>
+
+      <label for="paymentMethod">Payment Method:</label>
+
+<select id="paymentMethod" required>
+    <option value="">Select Payment Method</option>
+    <option value="cod">Cash on Delivery</option>
+    <option value="paypal-demo">PayPal (Demo)</option>
+</select>
+
+
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <p id="orderMessage"></p>
+</section>
+
+<section class="reviewSection" id="reviews">
+  <h2>Customer Reviews</h2>
+
+  <form id="reviewForm">
+    <input
+      type="text"
+      id="reviewName"
+      placeholder="Enter your name"
+      required
+    >
+
+    <select id="reviewRating" required>
+      <option value="">Select Rating</option>
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★ - Very Good</option>
+      <option value="3">★★★ - Good</option>
+      <option value="2">★★ - Average</option>
+      <option value="1">★ - Poor</option>
+    </select>
+
+    <textarea
+      id="reviewText"
+      placeholder="Write your review"
+      required
+    ></textarea>
+
+    <button type="submit">Submit Review</button>
+  </form>
+
+  <div id="reviewList"></div>
+</section>
+  </main>
+
+  <footer id="contact">
+    <p>© 2026 StyleHub Fashion Store</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
