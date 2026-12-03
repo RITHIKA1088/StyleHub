@@ -139,7 +139,7 @@ document.getElementById("cartButton").addEventListener("click", () => {
 
 let registeredUser = null;
 
-// Register Function
+
 document.getElementById("registerForm").addEventListener("submit", function(event) {
 
   event.preventDefault();
@@ -243,4 +243,33 @@ document.getElementById("checkoutForm").addEventListener("submit", function(even
   updateCart();
 
   document.getElementById("checkoutForm").reset();
+});
+
+let reviews = [];
+
+document.getElementById("reviewForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("reviewName").value;
+  const rating = document.getElementById("reviewRating").value;
+  const review = document.getElementById("reviewText").value;
+
+  reviews.push({
+    name: name,
+    rating: rating,
+    review: review
+  });
+
+  document.getElementById("reviewList").innerHTML =
+    reviews.map(item => `
+      <div class="reviewCard">
+        <h3>${item.name}</h3>
+        <p>${"★".repeat(Number(item.rating))}</p>
+        <p>${item.review}</p>
+      </div>
+    `).join("");
+
+  alert("Thank you! Your review submitted successfully.");
+
+  document.getElementById("reviewForm").reset();
 });
