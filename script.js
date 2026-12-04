@@ -131,6 +131,8 @@ categoryFilter.addEventListener("change", filterProducts);
 
 priceFilter.addEventListener("change", filterProducts);
 
+filterProducts();
+
 document.getElementById("cartButton").addEventListener("click", () => {
   document.getElementById("cart").scrollIntoView({
     behavior: "smooth"
